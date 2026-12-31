@@ -1,10 +1,14 @@
 # Shot-Noise Error Bars for Mitiq
 
+**[Open the interactive demo](https://udonburo.github.io/mitiq-shot-noise-checks/Shot_Noise_Demo.html)** · Runs in your browser without installing anything.
+
 How much did the answer change when you changed the extrapolation degree? If both answers use the same shots, their errors are correlated. This prototype estimates the standard error (SE) of the **difference** directly from the recorded measurements.
 
-## Try the offline demo
+## Try the demo
 
-Open [Shot_Noise_Demo.html](Shot_Noise_Demo.html) in a browser. Choose **Show the error bars**, then **Try trial 6**. No installation, network or quantum device is needed. All data are simulated.
+Choose **Show the error bars**, then **Try trial 6**. The two trials show why a larger change can take an estimate farther from the ideal value. All data are simulated.
+
+To use the demo offline, [download the repository ZIP](https://github.com/Udonburo/mitiq-shot-noise-checks/archive/refs/heads/main.zip), extract it and open `Shot_Noise_Demo.html` in a browser.
 
 In [Unitary Foundation's public simulation](https://github.com/unitaryfoundation/research/blob/ff0e3c8c909e09c78cbbdbaa761c3b42eda658ab/lre/layerwise_richardson_extrapolation.ipynb), the ideal probability is 1. Each row below uses a separate cubic record. For each row, both degrees are reconstructed from that record. This is a reanalysis of the saved outputs.
 
