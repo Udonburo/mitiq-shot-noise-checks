@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shot-Noise Error Bars for Mitiq</title>
+<style>
+*{box-sizing:border-box}html{background:#f7f6f1;color:#172c32;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}body{max-width:1130px;margin:auto;padding:26px 42px 16px}button,input,select{font:inherit;color:inherit}header,footer,.flex{display:flex;align-items:center;justify-content:space-between;gap:1rem}header{border-bottom:1px solid #becbc5;padding-bottom:16px;font-size:.9rem}button,select{background:transparent;border:1px solid #becbc5;border-radius:7px;cursor:pointer;font-weight:600;padding:8px 14px;font-size:.86rem}button:hover,select:hover{border-color:#0a6668}button[aria-pressed=true]{background:#11383c;color:#fff;border-color:#11383c}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #bd672f;outline-offset:3px}nav{display:flex;gap:6px}h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(35px,4.25vw,56px);line-height:1.07;font-weight:500;letter-spacing:-.04em;margin:.2em 0 .28em}p{margin:.4em 0}.eyebrow{font:600 .74rem/1.5 ui-monospace,monospace;color:#026e67;letter-spacing:.09em;text-transform:uppercase;margin-top:26px}.intro{max-width:880px;color:#41565a;font-size:1.04rem}.body{margin:24px 0 18px;display:grid;grid-template-columns:42% 1fr;align-items:stretch;border:1px solid #cdd6cf;border-radius:13px;overflow:hidden;background:#fff}.input,.output{padding:24px 30px}.input{background:#e6eeeb}.output{display:flex;flex-direction:column;justify-content:center;gap:16px}h2{font-size:1.03rem;line-height:1.23;margin:0 0 9px}.small,footer,summary,details{font-size:.84rem;line-height:1.5;color:#475e62}footer{padding:17px 0 8px;border-top:1px solid #c8d1cb;margin-top:17px;flex-wrap:wrap}a{color:#006760;text-underline-offset:3px}.barrow{display:grid;grid-template-columns:38px 1fr 42px;align-items:center;gap:10px;line-height:1.7}.mono,.value{font-family:ui-monospace,"Cascadia Mono",monospace}.bar{background:#d3dfdb;height:13px;overflow:hidden;border-radius:1px}.bar span{display:block;height:100%;background:#04736a}.barrow:nth-child(2) .bar span,.barrow:nth-child(3) .bar span{background:#687f83}.barrow b{text-align:right;font-size:1.02rem}.inputs{margin:14px 0 9px}input[type=range]{width:100%;accent-color:#00695f;cursor:pointer;margin:9px 0 7px}.tog{display:flex;gap:6px;align-items:center}.tog button{flex:1}.value{font-size:clamp(28px,3.8vw,44px);line-height:1.25;letter-spacing:-.055em;font-weight:600}.teal{color:#04736a}.track{height:2.4rem;position:relative;background:linear-gradient(#cbd6d2,#cbd6d2) center/100% 1px no-repeat}.whisk{position:absolute;top:50%;transform:translateY(-50%);height:4px;background:#04736a}.whisk:before,.whisk:after{content:'';position:absolute;width:3px;height:20px;top:-8px;background:inherit}.whisk:after{right:0}.marker{position:absolute;height:16px;width:16px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:#11383c;box-shadow:0 0 0 3px white}.hint{border-top:1px solid #d0dad7;padding-top:14px}.summary{max-width:920px;font-size:1.02rem;padding:1px 0 4px}.comp{display:grid;grid-template-columns:1fr 1fr;gap:6px}.comp button{padding:10px 7px}.modes{margin:15px 0}.wide{width:100%;background:white}.number{font-size:1.5rem;letter-spacing:-.04em}.metric{margin-top:9px}.metric .bar{height:18px;background:#eef3f1;margin:5px 0}.orange span{background:#ad5026}.orange-text{color:#a8451a}#trialinfo{min-height:3em}summary{cursor:pointer;text-decoration:underline;text-underline-offset:.22em}details{margin:13px 0}code{font-size:.97em}#print{font-weight:600}#labels{margin-top:-6px}#how{min-height:3.4em}.formline{display:flex;justify-content:space-between;align-items:baseline;gap:6px}.formline b{white-space:nowrap}section[hidden]{display:none}.pair{margin:24px 0 16px;display:grid;grid-template-columns:1fr 1fr;border:1px solid #cdd6cf;border-radius:13px;overflow:hidden;background:#fff}.card{padding:24px 30px 20px}.card+.card{border-left:1px solid #cdd6cf}.move{font-size:1.25rem;display:flex;gap:.6em;align-items:baseline;margin:0 0 12px}.move small{font-size:.8rem;color:#475e62}.axis{position:relative;height:3rem;margin:10px 0 0;background:linear-gradient(#cbd6d2,#cbd6d2) center/100% 1px no-repeat}.zero{position:absolute;left:50%;top:5px;bottom:5px;width:2px;margin-left:-1px;background:#8a9b97}.axis .whisk,.axis .marker{transition:none}.ends{display:grid;grid-template-columns:1fr 1fr 1fr}.ends span:nth-child(2){text-align:center}.ends span:nth-child(3){text-align:right}.verdict{font-size:1.06rem;margin:14px 0 0;min-height:3.1em}.off{visibility:hidden}#reveal{background:#11383c;color:#fff;border-color:#11383c;padding:12px 22px;font-size:1rem}table{border-collapse:collapse;margin:.8em 0}th,td{padding:3px 14px 3px 0;text-align:right;font-weight:400}th{font-weight:600}th:first-child,td:first-child{text-align:left}
+@media(max-width:820px){.pair{grid-template-columns:1fr;margin:15px 0}.card{padding:18px 20px 10px}.card+.card{border-left:0;border-top:1px solid #cdd6cf}.verdict{min-height:2.4em;margin-top:8px}body{padding:18px 20px}header{align-items:flex-start;flex-direction:column;gap:10px}.input,.output{padding:20px}.body{grid-template-columns:1fr}.eyebrow{margin-top:18px}.flex{gap:5px}nav button{flex:1;font-size: .83rem}nav{width:100%}.small,footer,details,summary{font-size:.86rem}.intro{font-size:.97rem}.output{gap:11px}.value{font-size:clamp(25px,6.7vw,35px)}.body{margin:15px 0}.formline{font-size:.93rem}h1{font-size:clamp(32px,7vw,47px)}}
+@media(max-width:400px){html{font-size:16px}body{padding:13px 14px}.input,.output{padding:17px 14px}nav button{padding:8px 5px}}
+@media(min-width:821px) and (max-height:840px){.pair{margin:16px 0 14px}.card{padding:18px 26px 12px}body{padding-top:15px;padding-bottom:4px}header{padding-bottom:12px}h1{font-size:clamp(35px,4.15vw,52px)}.eyebrow{margin-top:15px}.body{margin:16px 0 12px}.input,.output{padding:18px 26px}.output{gap:10px}footer{margin-top:11px;padding:10px 0 5px}details{margin:6px 0}.inputs{margin:9px 0 4px}.modes{margin:10px 0}.metric{margin-top:1px}}
+@media(min-width:821px) and (max-width:990px){.comp{grid-template-columns:1fr}.tog button{padding:7px 8px}.output .value{font-size:31px}}
+.tablebox{overflow-x:auto}#ten{white-space:nowrap}#ten .sel{background:#e6eeeb}.choose{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.choose label{margin-left:10px;font-size:.92rem;font-weight:600}.choose select{background:white}#alt{border-color:#39857c;color:#03675c}.verdict strong{color:#075b55}.move{flex-wrap:wrap;row-gap:0}#gain .intro{max-width:none}#gain .summary{max-width:980px}
+@media(max-width:820px){.choose label{margin-left:0}.choose #reveal{width:100%}.verdict{min-height:0}.verdict.off{display:none}.choose{gap:8px}#tr{padding:8px}.card h2{font-size:1rem}#gain .value{font-size:clamp(22px,7.25vw,36px)}.move{font-size:1.1rem}#gain .small{font-size:.79rem}}
+@media(min-width:821px) and (max-width:1020px){.card{padding:17px}.card h2{font-size:.93rem}}
+</style>
+</head>
+<body>
+<header><strong>Shot-Noise Error Bars for Mitiq</strong><nav aria-label="Choose a demonstration"><button id="n1" aria-pressed="true">1 &nbsp; Shot noise</button><button id="n2" aria-pressed="false">2 &nbsp; Shared shots</button><button id="n3" aria-pressed="false">3 &nbsp; Joint counts</button></nav></header>
+<main>
+<section id="gain">
+<div class="eyebrow">Unitary Foundation’s LRE notebook &nbsp; / &nbsp; Simulated data</div>
+<h1>Which change stands out above shot noise?</h1>
+<p class="intro">Same simulated circuit, about a million shots per method. Each pair of estimates reuses one run. The ideal value is 1.</p>
+<div class="pair" aria-live="polite">
+<div class="card">
+<h2>Richardson ZNE · one chunk</h2>
+<div class="move mono"><span id="zne2"></span><span aria-hidden="true">→</span><span id="zne3"></span><small>degree 2 to 3</small></div>
+<div class="small">Change <span class="off bar1">± 1 estimated SE</span></div>
+<div class="value"><span id="zneg"></span> <span class="teal off bar1" id="znee"></span></div>
+<div class="axis" aria-hidden="true"><div class="zero"></div><div class="whisk off bar1" id="znew"></div><div class="marker" id="znem"></div></div>
+<div class="ends mono small" aria-hidden="true"><span>−0.32</span><span>no change</span><span>+0.32</span></div>
+<p class="verdict off bar1" id="znev"></p>
+</div>
+<div class="card">
+<h2>Layerwise Richardson · eight layers</h2>
+<div class="move mono"><span id="lre2"></span><span aria-hidden="true">→</span><span id="lre3"></span><small>degree 2 to 3</small></div>
+<div class="small">Change <span class="off bar1">± 1 estimated SE</span></div>
+<div class="value"><span id="lreg"></span> <span class="teal off bar1" id="lree"></span></div>
+<div class="axis" aria-hidden="true"><div class="zero"></div><div class="whisk off bar1" id="lrew"></div><div class="marker" id="lrem"></div></div>
+<div class="ends mono small" aria-hidden="true"><span>−0.32</span><span>no change</span><span>+0.32</span></div>
+<p class="verdict off bar1" id="lrev"></p>
+</div>
+</div>
+<div class="choose"><button id="reveal" aria-pressed="false">Show the error bars</button>
+<label for="tr">Trial</label><select id="tr" aria-label="Trial for both panels"></select><button id="alt">Try trial 6</button></div>
+<p class="summary" style="margin-top:14px"><strong>Across all ten trials</strong> the ZNE change exceeded 50 standard errors every time. The LRE change was below two in nine trials. Its estimate rose in all ten, but moved closer to 1 in only four.</p>
+<details><summary>Check all ten trials</summary><p>Each circuit has n shots and a measured frequency p. Its mean has estimated variance v = p(1 − p)/(n − 1). Both degrees use the same measurements, so the change has variance Σ(b − a)²v, where a and b are the two sets of weights. The table shows change ± one standard error, and their ratio. Across ten independent LRE records the mean change is +0.0994 ± 0.0253. These within-run shot-noise calculations are distinct from the notebook’s spread across trials. Two SEs is a descriptive reference here. The ratios do not establish better accuracy. Trial 6 was highlighted because it had the largest LRE change. Estimates outside [0, 1] are possible after extrapolation.</p><div class="tablebox"><table id="ten" aria-label="Changes and standard error ratios"></table></div><p><a href="https://github.com/unitaryfoundation/research/blob/ff0e3c8c909e09c78cbbdbaa761c3b42eda658ab/lre/layerwise_richardson_extrapolation.ipynb">Original UF notebook</a>. The one-chunk branch uses scales 1, 3, 5 and 7 for degree 3 and the first three scales for degree 2. Mitiq’s default ZNE uses scales 1, 2 and 3.</p></details>
+</section>
+<section id="joint" hidden>
+<div class="eyebrow">ZNE &nbsp; / &nbsp; Synthetic example</div>
+<h1>Same estimate. Twice the standard error.</h1>
+<p class="intro">Each qubit reads zero in 600 out of 1,000 shots. Change how often they read zero <i>together</i>. Watch the error bar for ZI + IZ change while the estimate stays fixed.</p>
+<div class="body">
+<div class="input">
+<h2>Joint counts at each scale</h2>
+<div class="small">1,000 shots at each of three noise scales</div>
+<div class="inputs mono" id="rows"></div>
+<div class="flex small"><label for="joint00">Shots with outcome 00</label><b id="cnt"></b></div>
+<input id="joint00" type="range" min="220" max="520" value="520" aria-label="Count of outcome zero zero">
+<div class="tog"><button id="a" aria-pressed="true">Record A</button><button id="b" aria-pressed="false">Record B</button></div>
+</div>
+<div class="output">
+<div><h2>Richardson estimate ± 1 SE</h2><div class="value" aria-live="polite">0.400 <span class="teal">± <span id="jointse"></span></span></div></div>
+<div><div class="track"><div class="whisk" id="whisk"></div><div class="marker"></div></div><div id="labels" class="flex mono small"><span>0.10</span><span>0.40</span><span>0.70</span></div></div>
+<div class="hint" id="how">The two bits agree in <b id="same"></b> of shots. Matching bits score +2 or −2. Mismatched bits score zero. More matches mean more spread here.</div>
+</div></div>
+<p class="summary"><strong>Save the joint counts.</strong> Each qubit has the same average in both records. The error bar on the sum depends on how often the bits agree.</p>
+<details><summary>Check the calculation</summary><p>Three independent batches have the same constructed histogram at scales 1, 2 and 3. The zero-noise weights are 3, −3 and 1. With 1,000 shots per batch, let f be the fraction of equal bits. The mean score is 0.4 and the mean squared score is 4f. The estimated standard error is √[19 × (4f − 0.4²) / 999]. Neither record is a device measurement. The observable also appears in <a href="https://github.com/unitaryfoundation/mitiq/blob/v1.2.0/docs/source/examples/combine_rem_zne.md#L71-L77">Mitiq’s example</a>.</p></details>
+</section>
+<section id="reuse" hidden>
+<div class="eyebrow">Unitary Foundation &nbsp; / &nbsp; Four-qubit simulation</div>
+<h1>What changed at degree three?</h1>
+<p class="intro">The cubic run already contains the patterns needed for degree two. Reusing those shots changes the uncertainty in the difference between the two estimates.</p>
+<div class="body">
+<div class="input">
+<h2>Extrapolation method</h2>
+<div class="comp modes"><button id="eight" aria-pressed="true">LRE</button><button id="one" aria-pressed="false">Richardson</button></div>
+<div class="small" id="model"></div>
+<div class="modes"><label for="sel" class="small">Trial</label><select class="wide" id="sel"><option value="-1">Mean over 10 trials</option></select></div>
+<div class="small" id="trialinfo"></div>
+</div>
+<div class="output" aria-live="polite">
+<h2 id="sehead">Mean estimated SE of degree 3 minus 2</h2>
+<div class="metric"><div class="formline"><span>Two separate runs</span><b class="number mono orange-text" id="sep"></b></div><div class="bar orange"><span id="barsep"></span></div><div class="small" id="nsep"></div></div>
+<div class="metric"><div class="formline"><span>Reuse cubic shots</span><b class="number mono teal" id="share"></b></div><div class="bar"><span id="barshare"></span></div><div class="small" id="nshare"></div></div>
+<div id="delta" class="small hint"></div>
+</div></div>
+<p class="summary"><strong>There’s a trade-off.</strong> The estimated SE of degree two alone rises from <b id="q0"></b> to <b id="q1"></b>. The two designs use different total shot budgets. Precision alone cannot tell us which degree is closer to the ideal answer.</p>
+<details><summary>Check the comparison</summary><p>For an independent batch with n binary shots and observed frequency p, estimate its mean’s variance as v = p(1 − p)/(n − 1). Separate runs add a²v₂ + b²v₃ for weights a and b. Reuse gives (b − a)²v₃ on each shared batch. Sum over patterns and take the square root. Positive covariance reduces the spread of the difference here.</p><p>The two designs share the same cubic data and use different total budgets. Only the selected branches count toward the totals. Each mean is the arithmetic average of ten estimated standard errors. Bar lengths use the separate-run SE as the reference in each view. The one-chunk branch uses odd scale factors, distinct from the Mitiq default. <a href="https://github.com/unitaryfoundation/research/blob/ff0e3c8c909e09c78cbbdbaa761c3b42eda658ab/lre/layerwise_richardson_extrapolation.ipynb">Original UF notebook</a>.</p></details>
+</section>
+</main>
+<footer><span>Aoi Kawasaki &nbsp; · &nbsp; Offline demonstration</span><span>Shot noise only. Fixed circuits, independent batches. Excludes bias and drift.</span></footer>
+<script>
+const rows={"one": [[1999996, 999998, 0.05783445372004491, 0.056717477753449486, 0.003018173136182716, 0.0010534375254695205, 0.0015909117160672226, 0.0017893174145284657], [1999996, 999998, 0.056721952407506104, 0.0561843302678982, 0.003018940765192475, 0.0010560568116465467, 0.0015905382821695968, 0.001789282272829341], [1999996, 999998, 0.05227843906848635, 0.05375689578441854, 0.0030183790480853515, 0.0010536695477927167, 0.0015900744333416398, 0.0017899378324423667], [1999996, 999998, 0.053250442899804254, 0.055765185768956206, 0.003017387168289142, 0.0010537616003531616, 0.0015900974840241241, 0.0017890617478494386], [1999996, 999998, 0.053271436108983064, 0.054414321983650135, 0.0030165285302327285, 0.0010523329641749406, 0.0015906394324232663, 0.0017888639074965602], [1999996, 999998, 0.06071946638057022, 0.05760548015933574, 0.00301839146945194, 0.0010542234533595773, 0.0015910158385940116, 0.001789100510886061], [1999996, 999998, 0.05704794950759229, 0.05667375760033162, 0.0030164061558866015, 0.0010542354667998609, 0.0015893297101389676, 0.0017884562991602486], [1999996, 999998, 0.05794995136856672, 0.05644832794350902, 0.0030167834175810937, 0.0010541785676988073, 0.0015904794414531688, 0.0017884739923715303], [1999996, 999998, 0.05791295687056409, 0.056141473722213085, 0.0030162945623851013, 0.0010519799870135785, 0.001589812356099492, 0.0017889303075469564], [1999996, 999998, 0.05224494557022822, 0.054983469809310556, 0.003017516782951828, 0.0010526379506441814, 0.001591411027629708, 0.0017893030288900858]], "eight": [[1999966, 999972, 0.021125951236512494, 0.009692445136728898, 0.10618686213323339, 0.07989780397955129, 0.024360480644596106, 0.027605062430315273], [1999966, 999972, 0.13393300718857634, 0.08866371147280673, 0.10616889382852845, 0.07989189027143696, 0.024347379711194245, 0.027597358456485976], [1999966, 999972, 0.20785226233188478, 0.1584154590189325, 0.10619997883488733, 0.07991348009162468, 0.024357569302700194, 0.02760444452700514], [1999966, 999972, 0.06711607977496743, 0.058808118410196036, 0.10618974715128347, 0.07990575784647756, 0.024357643018379338, 0.02760381001519037], [1999966, 999972, 0.21443082381762948, 0.14456619188437303, 0.10617648543222111, 0.07988905588755049, 0.024357929886562227, 0.027601690288038612], [1999966, 999972, 0.2607911257408099, 0.21869674555625115, 0.10619389748782287, 0.07991165533975002, 0.024354237188057598, 0.027601780298332074], [1999966, 999972, 0.16156482288605128, 0.12085343225581868, 0.10620421912004435, 0.0799196676628008, 0.024362272955547375, 0.027603973384125683], [1999966, 999972, 0.198626824692842, 0.1487724474042551, 0.10617650786354861, 0.07989045375062227, 0.024357443538208942, 0.027601321905774953], [1999966, 999972, 0.021661557724668642, 0.037670051633095544, 0.10618897625566814, 0.0799031937906768, 0.02435076581070511, 0.02760445169960238], [1999966, 999972, -0.03806684557269058, 0.007548653347117634, 0.10619652773296476, 0.07990471570840442, 0.024358677566705355, 0.02760870033938229]]}, $=id=>document.getElementById(id), press=(id,b)=>$(id).setAttribute("aria-pressed",String(b));
+const tabs=["gain","reuse","joint"];function page(k){tabs.forEach((t,i)=>{$(t).hidden=i!==k;press("n"+(i+1),i===k)})}
+const gains={"zne": [[0.78910376, 0.845821238, 0.056717478, 0.001053438], [0.789444904, 0.845629234, 0.05618433, 0.001056057], [0.787264328, 0.841021224, 0.053756896, 0.00105367], [0.790050046, 0.845815232, 0.055765186, 0.001053762], [0.789636901, 0.844051223, 0.054414322, 0.001052333], [0.790351762, 0.847957243, 0.05760548, 0.001054223], [0.792081477, 0.848755235, 0.056673758, 0.001054235], [0.789876903, 0.846325231, 0.056448328, 0.001054179], [0.78969176, 0.845833233, 0.056141474, 0.00105198], [0.785251755, 0.840235225, 0.05498347, 0.001052638]], "lre": [[0.932930937, 0.942623382, 0.009692445, 0.079897804], [0.986464891, 1.075128602, 0.088663711, 0.07989189], [0.973776246, 1.132191705, 0.158415459, 0.07991348], [0.942545406, 1.001353524, 0.058808118, 0.079905758], [0.972790964, 1.117357156, 0.144566192, 0.079889056], [0.997304011, 1.216000757, 0.218696746, 0.079911655], [0.972253946, 1.093107379, 0.120853432, 0.079919668], [0.976104856, 1.124877304, 0.148772447, 0.079890454], [0.941112093, 0.978782145, 0.037670052, 0.079903194], [0.905821252, 0.913369905, 0.007548653, 0.079904716]]};
+const sign=(x,d)=>(x<0?"−":"+")+Math.abs(x).toFixed(d);
+for(let i=0;i<10;i++) $("tr").add(new Option((i+1)+" of 10",String(i)));
+function drawTrial(){
+  const i=Number($("tr").value),bound=0.32;
+  const x=v=>50+50*v/bound;
+  for(const k of ["zne","lre"]){
+    const [a,b,g,e]=gains[k][i],r=g/e;
+    $(k+"2").textContent=a.toFixed(3);
+    $(k+"3").textContent=b.toFixed(3);
+    $(k+"g").textContent=sign(g,4);
+    $(k+"e").textContent="± "+e.toFixed(4);
+    $(k+"m").style.left=x(g)+"%";
+    $(k+"w").style.left=x(g-e)+"%";
+    $(k+"w").style.width=(100*e/bound)+"%";
+    const toward=Math.abs(1-b)<Math.abs(1-a);
+    const meaning=toward?"closer to 1":"farther from 1";
+    $(k+"v").innerHTML="<strong>"+r.toFixed(2)+" SE.</strong> The estimate moved "+meaning+"."+
+        (k==="zne"?" The bar fits inside the dot.":"");
+  }
+  $("alt").textContent=i===5?"Back to trial 1":"Try trial 6";
+  document.querySelectorAll("#ten tr").forEach((tr,n)=>tr.classList.toggle("sel",n===i+1));
+}
+$("tr").onchange=drawTrial;
+$("alt").onclick=()=>{$("tr").value=$("tr").value==="5"?"0":"5";drawTrial()};
+$("reveal").onclick=()=>{const on=$("reveal").getAttribute("aria-pressed")!=="true";press("reveal",on);$("reveal").textContent=on?"Hide the error bars":"Show the error bars";document.querySelectorAll(".bar1").forEach(n=>n.classList.toggle("off",!on))};
+$("ten").innerHTML="<tr><th>Trial</th><th>ZNE change</th><th>ratio</th><th>LRE change</th><th>ratio</th></tr>"+gains.zne.map((z,i)=>{const l=gains.lre[i],c=q=>"<td>"+sign(q[2],4)+" ± "+q[3].toFixed(4)+"</td><td>"+(q[2]/q[3]).toFixed(1)+"</td>";return "<tr><td>"+(i+1)+"</td>"+c(z)+c(l)+"</tr>"}).join("")+(()=>{const m=k=>{const g=gains[k],n=g.length,a=g.reduce((s,q)=>s+q[2],0)/n,e=Math.sqrt(g.reduce((s,q)=>s+q[3]**2,0))/n;return "<td>"+sign(a,4)+" ± "+e.toFixed(4)+"</td><td>"+(a/e).toFixed(1)+"</td>"};return "<tr><td>Mean</td>"+m("zne")+m("lre")+"</tr>"})();
+drawTrial();
+[1,2,3].forEach(i=>{$("n"+i).onclick=()=>page(i-1)});
+["00","01","10","11"].forEach((k,i)=>{$("rows").insertAdjacentHTML("beforeend",'<div class="barrow"><span>'+k+'</span><div class="bar"><span id="h'+i+'"></span></div><b id="c'+i+'"></b></div>')});
+function calc(x){$("joint00").value=x;const counts=[x,600-x,600-x,x-200],f=(2*x-200)/1000,e=Math.sqrt(19*(4*f-.16)/999);
+counts.forEach((n,i)=>{$("c"+i).textContent=n;$("h"+i).style.width=n/6+"%"});
+$("cnt").textContent=x;$("same").textContent=(100*f).toFixed(1)+"%";$("jointse").textContent=e.toFixed(3);
+$("whisk").style.width=200*e/.6+"%";$("whisk").style.left=50-100*e/.6+"%";press("a",x===520);press("b",x===220)}
+$("joint00").oninput=e=>calc(+e.target.value);$("a").onclick=()=>calc(520);$("b").onclick=()=>calc(220);calc(520);
+for(let i=0;i<10;i++) $("sel").add(new Option("Trial "+(i+1),String(i)));
+let cur="eight";function show(k){cur=k;const idx=+$("sel").value,avg=idx<0,m=k==="eight",q=rows[k],r=avg?q[0].map((v,j)=>q.reduce((s,d)=>s+d[j],0)/q.length):q[idx];
+press("eight",m);press("one",!m);
+$("model").textContent=m?"Eight layers. All 45 quadratic patterns occur among the 165 cubic patterns.":"One chunk. The cubic run uses scales 1, 3, 5 and 7. The quadratic fit uses the first three.";
+$("trialinfo").textContent=avg?"The shared difference has a smaller estimated SE in all ten trials of this branch.":"Trial "+(idx+1)+" pairs the separate runs by index. Both comparisons use the same cubic data.";
+$("sehead").textContent=(avg?"Mean estimated":"Estimated")+" SE of degree 3 minus 2";
+$("sep").textContent=r[4].toFixed(5);$("share").textContent=r[5].toFixed(5);$("barsep").style.width="100%";$("barshare").style.width=100*r[5]/r[4]+"%";
+$("nsep").textContent=r[0].toLocaleString("en-US")+" shots per comparison";$("nshare").textContent=r[1].toLocaleString("en-US")+" shots per comparison";
+$("q0").textContent=r[6].toFixed(5);$("q1").textContent=r[7].toFixed(5);
+$("delta").textContent=avg?"Estimated SE of the difference falls by "+(100*(1-r[5]/r[4])).toFixed(1)+"% in this comparison.":"Degree 3 minus 2 on shared shots is "+(r[3]>0?"+":"")+r[3].toFixed(5)+" ± "+r[5].toFixed(5)+" (1 SE)."}
+$("one").onclick=()=>show("one");$("eight").onclick=()=>show("eight");$("sel").onchange=()=>show(cur);show(cur)
+</script>
+</body>
+</html>
