@@ -14,6 +14,29 @@ For the same one-chunk record, the quadratic weights are (15/8, −5/4, 3/8, 0) 
 
 The “Separate runs” column in `which_gain.py` uses fresh quadratic data from the notebook with a different shot allocation. It estimates Σa²v₂ + Σb²v₃ before taking the square root. The regression test checks all ten one-chunk ratios from the weights above. The LRE branch has a different ratio.
 
+## Fit uncertainty and shot noise
+
+Run `python compare_zne.py` in this directory with the pinned requirements. The check uses the public Mitiq 1.2.0 factories and calls the prototype on the **same** inputs. It never contacts a quantum backend.
+
+**A. Hold the scale means fixed.** In Mitiq 1.2.0, [`shot_list` reaches the execution callback](https://github.com/unitaryfoundation/mitiq/blob/v1.2.0/mitiq/zne/inference.py#L576-L596). [`reduce()`](https://github.com/unitaryfoundation/mitiq/blob/v1.2.0/mitiq/zne/inference.py#L471-L492) passes the scales and means to the fit. With three distinct scales, [the linear fit](https://github.com/unitaryfoundation/mitiq/blob/v1.2.0/mitiq/zne/inference.py#L846-L864) estimates the intercept SE from the [residual-scaled parameter covariance](https://github.com/unitaryfoundation/mitiq/blob/v1.2.0/mitiq/zne/inference.py#L141-L176). [Richardson](https://github.com/unitaryfoundation/mitiq/blob/v1.2.0/mitiq/zne/inference.py#L915-L920) fits a quadratic through those three means. The zero-noise estimate is defined, but the SE is `None` in the full output and [the error getter](https://github.com/unitaryfoundation/mitiq/blob/v1.2.0/mitiq/zne/inference.py#L258-L270) raises `ValueError`. Treating this as zero uncertainty would be incorrect.
+
+**B. Repeat the measurements.** Draw independent binomials at scales 1, 2, 3, with either 100 or 10,000 shots at each scale. Each row summarizes 100,000 draws of the linear intercept. The two SE columns report the square root of the mean estimated variance. The sample SD uses the observed intercepts across draws. The last column uses the known binomial probabilities.
+
+| Success probabilities | Shots per scale | RMS fit SE | RMS shot SE | Sample SD | Analytic SD |
+|---|---:|---:|---:|---:|---:|
+| 0.75, 0.60, 0.50 | 100 | 0.079907 | 0.068637 | 0.068407 | 0.068638 |
+| 0.75, 0.60, 0.50 | 10,000 | 0.031993 | 0.006864 | 0.006851 | 0.006864 |
+| 0.60, 0.60, 0.60 | 100 | 0.074868 | 0.074838 | 0.074901 | 0.074833 |
+| 0.60, 0.60, 0.60 | 10,000 | 0.007459 | 0.007483 | 0.007447 | 0.007483 |
+
+For this grid, let D = y₁ − 2y₂ + y₃ for the observed frequencies. The residual sum of squares is D²/6, with one residual degree of freedom. The linear intercept's fit variance is 7D²/18. Curvature in the mean response contributes even as sampling noise decreases. With a flat response and equal batch sizes both variance estimates agree in expectation. Adding the two variances can double-count sampling noise.
+
+The script evaluates these formulas in batches. It checks the first eight draws per condition against both Mitiq factories and the prototype, including the paired difference. The observed SD and RMS shot SE must each agree with the analytic SD to within 1.5% for the two intercepts and their difference. The RMS fit SE has its own analytic target. The seeds and tolerance are fixed in the script.
+
+**C. Check the saved six-qubit example.** Fitting a line through the three scale means gives a fit SE of 0.051237 for the intercept. Using the [score histograms](scars_pair.csv) gives a shot SE of 0.017784 for that same estimate. The tutorial's separate regression on individual shots has a different residual model. The script also constructs two alternative histograms that preserve the three exact means and shot counts. Their estimated shot SEs for Richardson minus linear are 0.052683 and 0.326423. The saved simulation gives 0.146893. The constructed records demonstrate the information lost by storing only a multivalued average and its sample size. They make no claim about the likelihood of either record on that circuit.
+
+**D. Check the UF degree comparison.** For each of ten one-chunk records, the script replays both Richardson grids and checks the paired difference against the rational calculation above. The two fits share three batches. Individual fit covariances alone would not specify the cross-covariance between these estimates.
+
 ## Two fits from one quantum scars record
 
 The [review of PR 1839](https://github.com/unitaryfoundation/mitiq/pull/1839#issuecomment-1565421417) raised the choice of fitting function and the interpretation of error bars. This check follows the [six-site tutorial](https://github.com/unitaryfoundation/mitiq/blob/v1.2.0/docs/source/examples/quantum_simulation_scars_ibmq.md#L365-L406) at time step 11. It is a new local Aer simulation. The original experiment and the displayed example’s sample were not used.

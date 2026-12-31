@@ -34,6 +34,27 @@ In the first one-chunk trial, here are three estimates of the standard error of 
 
 Ignoring covariance inflated the first SE by a factor of 2.97. Across the ten one-chunk trials that factor ranged from 2.962 to 2.971. This is a comparison of two calculations on the **same data**. The third row changes the data and shot allocation. No universal savings factor follows. Run `python -S checks/which_gain.py` from the project root to see all trials.
 
+## Fit uncertainty and shot noise
+
+How much would the answer vary if we repeated the measurements on the same circuits? Mitiq's `LinearFactory` estimates intercept uncertainty from the scatter of the scale means around a fitted line. The [shot-noise calculation](error_bar.py) starts from the spread of outcomes **within** each scale.
+
+Take two constructed binary records with the same observed frequencies (0.75, 0.60, 0.50) at scales 1, 2, 3. Only the sample sizes change.
+
+| Shots per scale | Linear fit SE | Linear shot SE | Richardson fit SE | Richardson shot SE |
+|---:|---:|---:|---:|---:|
+| 100 | 0.03118 | 0.06898 | unavailable | 0.20344 |
+| 10,000 | 0.03118 | 0.00686 | unavailable | 0.02024 |
+
+The line has the same residuals in both records. Richardson interpolates the three means exactly, leaving zero residual degrees of freedom. Both point estimates are available. Counts let us estimate shot noise for each value and for the difference between them.
+
+Run the [comparison](checks/compare_zne.py) from the repository root with [uv](https://docs.astral.sh/uv/).
+
+```sh
+uv run --python 3.12 checks/compare_zne.py
+```
+
+The script also checks 100,000 simulated repetitions per condition, including a control where both methods agree in root mean square. See the [results and assumptions](checks/METHODS.md#fit-uncertainty-and-shot-noise) and [17 finite-shot ZNE examples](checks/EXAMPLES.md).
+
 ## Try the scalar ZNE prototype
 
 Use Python 3.11 or 3.12.
@@ -93,6 +114,7 @@ Run these in the same folder with the requirements installed.
 python test_error_bar.py       # error_bar.py against Mitiq
 python test_inputs.py          # ambiguous inputs and known-outcome checks
 python scars_pair.py --mitiq   # check both fits and their shared-data contrast
+python compare_zne.py          # Mitiq fit SE and shot noise on the same data
 python check_zne.py            # predicted vs observed spread, four circuits, 50,000 repeats each
 ```
 
