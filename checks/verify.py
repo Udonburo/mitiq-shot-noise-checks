@@ -151,7 +151,7 @@ def main():
     rows = replay()
     if args.csv:
         with args.csv.open("x", newline="", encoding="utf-8") as fp:
-            writer = csv.DictWriter(fp, fieldnames=list(rows[0]))
+            writer = csv.DictWriter(fp, fieldnames=list(rows[0]), lineterminator="\n")
             writer.writeheader()
             writer.writerows(rows)
     braket()

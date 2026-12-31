@@ -6,6 +6,8 @@ import json
 import subprocess
 import sys
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import budget
 import joint
@@ -19,9 +21,9 @@ from one_run import ROOT
 import demo
 
 
-def execute(name):
+def execute(name, *args):
     return subprocess.run(
-        [sys.executable, "-S", str(ROOT / name)],
+        [sys.executable, "-S", str(ROOT / name), *args],
         cwd=ROOT,
         check=True,
         stdout=subprocess.PIPE,
@@ -30,6 +32,12 @@ def execute(name):
 
 
 class Checks(unittest.TestCase):
+    def test_csv_export_matches_reference_bytes(self):
+        with TemporaryDirectory() as folder:
+            output = Path(folder) / "results.csv"
+            execute("verify.py", "--csv", str(output))
+            self.assertEqual(output.read_bytes(), (ROOT / "by_trial.csv").read_bytes())
+
     def test_synthetic(self):
         a, b = joint.examples().values()
         self.assertEqual(a[0], b[0])
